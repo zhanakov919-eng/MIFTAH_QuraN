@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b3028">
+<meta name="description" content="MIFTAH AL-ILM — учебная платформа для последовательного изучения Корана, Сунны, сиры, исламских наук и арабского языка.">
+<title>MIFTAH AL-ILM v6 · مفتاح العلم</title>
+<style>
+:root{--bg:#f4f7f3;--panel:#fff;--ink:#18342d;--muted:#71817a;--line:#e2eae4;--green:#0d5b45;--green2:#174737;--gold:#c6a45b;--soft:#e9f2ec;--shadow:0 12px 34px rgba(16,54,40,.08)}
+[data-theme="dark"]{--bg:#101b18;--panel:#172622;--ink:#e9f1ec;--muted:#a5b4ac;--line:#2b4038;--green:#65b894;--green2:#dcebe2;--gold:#d8bb78;--soft:#20372e;--shadow:0 12px 34px rgba(0,0,0,.18)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{max-width:1200px;margin:auto;min-height:100vh;padding-bottom:38px}
+header{background:linear-gradient(120deg,#092d25,#14543f);color:#fff;padding:24px clamp(18px,4vw,42px) 28px;border-radius:0 0 28px 28px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{display:flex;align-items:center;gap:12px}.logo{width:45px;height:45px;border:1px solid #ffffff55;border-radius:14px;display:grid;place-items:center;font-size:23px;color:#e7cb83}.brand small{display:block;color:#c4d8ce;letter-spacing:2px;font-size:10px}.brand b{font-size:17px;letter-spacing:1.2px}.top button{background:#ffffff18;color:white;border:1px solid #ffffff38;border-radius:12px;padding:9px 12px}
+.hero{padding:30px 0 8px}.eyebrow{color:#d5bd7d;letter-spacing:2px;text-transform:uppercase;font-size:11px}.hero h1{font-family:Georgia,serif;font-size:clamp(28px,5vw,44px);font-weight:500;line-height:1.15;margin:8px 0}.hero p{color:#d4e3da;max-width:640px;margin:0}
+main{padding:22px clamp(14px,3vw,34px)}
+.nav{display:flex;gap:8px;overflow:auto;padding:10px 2px 14px;scrollbar-width:none;position:sticky;top:0;z-index:30;background:var(--bg);scroll-behavior:smooth;-webkit-overflow-scrolling:touch}.nav button{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:9px 14px;border-radius:999px}.nav button.active{background:var(--green);color:white;border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);min-width:0}.span-8{grid-column:span 8}.span-6{grid-column:span 6}.span-4{grid-column:span 4}.span-12{grid-column:span 12}
+.card h2,.card h3{margin:0 0 9px}.card h2{font-size:19px}.card h3{font-size:16px}.muted{color:var(--muted)}.small{font-size:12px}.big-ar{font-family:"Times New Roman",serif;font-size:30px;line-height:1.9;text-align:right;direction:rtl;color:var(--green2)}
+.stat{font-size:28px;font-weight:700;color:var(--green2)}.pill{display:inline-block;background:var(--soft);color:var(--green2);border-radius:99px;padding:4px 9px;font-size:11px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.btn{border:0;background:var(--green);color:white;padding:10px 14px;border-radius:11px}.btn.secondary{background:var(--soft);color:var(--green2);border:1px solid var(--line)}.btn.ghost{background:transparent;color:var(--green2);border:1px solid var(--line)}
+.section{display:none}.section.active{display:block;animation:sectionIn .28s ease both}@keyframes sectionIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}.module-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.module{border:1px solid var(--line);background:var(--panel);padding:14px;border-radius:14px;text-align:left;color:var(--ink)}.module b{display:block;margin-bottom:3px}.module span{font-size:12px;color:var(--muted)}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}input,textarea,select{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:11px;outline:none}textarea{min-height:110px;resize:vertical}.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}
+.list{padding-left:19px}.list li{margin:7px 0}.notice{background:var(--soft);border-left:3px solid var(--gold);padding:12px 14px;border-radius:10px;color:var(--ink);font-size:13px}
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;background:var(--gold);width:0}
+.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
+@media(max-width:720px){.span-8,.span-6,.span-4{grid-column:span 12}.module-list{grid-template-columns:1fr}.hero{padding-top:24px}.card{padding:15px}.nav{margin:0 -14px;padding:10px 14px 14px}.detail-panel{padding:8px}.detail-box{max-height:88vh;border-radius:20px 20px 14px 14px}}
+
+.detail-panel{position:fixed;inset:0;background:rgba(0,0,0,.48);display:none;align-items:flex-end;justify-content:center;z-index:50;padding:14px}
+.detail-panel.open{display:flex;animation:panelFade .2s ease both}@keyframes panelFade{from{opacity:0}to{opacity:1}}
+.detail-box{width:min(720px,100%);max-height:82vh;overflow:auto;animation:panelUp .24s ease both;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+@keyframes panelUp{from{opacity:.7;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}.detail-box h2{margin:0 0 10px}.detail-box p{color:var(--muted)}
+.detail-close{float:right;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:7px 11px}
+.module{cursor:pointer}
+.course-search{margin:12px 0}.lesson-link{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}.lesson-link small{display:block;color:var(--muted);margin-top:3px}.quiz-option{display:block;width:100%;text-align:left;margin:7px 0;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}.quiz-result{margin-top:10px;padding:10px;border-radius:10px;background:var(--soft)}
+@media(min-width:721px){.detail-panel{align-items:center}}
+
+
+.flashcard{border:1px solid var(--line);background:var(--bg);border-radius:16px;padding:22px;text-align:center;min-height:190px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.flashcard .front{font-size:34px;font-family:"Times New Roman",serif;direction:rtl;color:var(--green2)}
+.flashcard .back{font-size:19px;font-weight:600}
+.flashcard .hint{font-size:12px;color:var(--muted)}
+.learning-chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 10px;margin:3px;font-size:12px;color:var(--muted)}
+.timeline-item{border-left:3px solid var(--gold);padding:2px 0 16px 15px;margin-left:6px}
+.timeline-item:last-child{padding-bottom:0}
+
+.quran-ayah{padding:16px 0;border-bottom:1px solid var(--line)}.quran-ayah:last-child{border:0}.quran-ar{font-family:"Times New Roman",serif;font-size:27px;line-height:2;text-align:right;direction:rtl;margin:4px 0 12px;color:var(--green2)}.quran-translation{color:var(--muted);margin:6px 0}.ayah-actions{display:flex;gap:7px;flex-wrap:wrap}.ayah-actions button{border:1px solid var(--line);background:var(--soft);color:var(--green2);border-radius:9px;padding:7px 10px;font-size:12px}.quran-ayah audio{width:100%;margin-top:8px}.source-link{color:var(--green);text-decoration:underline}
+
+/* MIFTAH AL-ILM update */
+#entryScreen{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(145deg,#092d25,#14543f 58%,#b18b4c);color:#fff}
+#entryScreen.hidden{display:none}
+.entry-box{width:min(520px,100%);padding:28px;border:1px solid #ffffff38;border-radius:24px;background:#0c3028eF;box-shadow:0 24px 70px #0005;text-align:center}
+.entry-mark{font:48px/1.4 Georgia,serif;color:#e8ce91}
+.entry-box h1{font:500 clamp(28px,7vw,40px)/1.2 Georgia,serif;margin:8px 0}
+.entry-box p{color:#d6e4dc}
+.entry-box input{background:#fff;color:#18342d;margin:12px 0}
+.entry-box .btn{background:#d8bd7c;color:#18342d;font-weight:700;width:100%;padding:13px}
+.entry-note{font-size:11px;color:#c3d5ca!important}
+.hadith-book-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.hadith-book{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:14px;border-radius:13px;text-align:left}
+.hadith-book b{display:block}.hadith-book small{color:var(--muted)}
+.hadith-ar{font:26px/2 "Times New Roman",serif;text-align:right;direction:rtl;color:var(--green2);padding:12px 0}
+.hadith-result{padding:14px 0;border-bottom:1px solid var(--line)}
+.hadith-result:last-child{border:0}
+.hadith-tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hadith-tools .wide{grid-column:1/-1}
+.quran-study-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.quran-study-grid details{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+.quran-study-grid summary{font-weight:700;cursor:pointer}
+@media(max-width:600px){.hadith-book-grid,.quran-study-grid,.hadith-tools{grid-template-columns:1fr}.hadith-tools .wide{grid-column:auto}.entry-box{padding:22px}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<div id="entryScreen">
+ <div class="entry-box">
+  <div class="entry-mark">۞</div>
+  <div style="letter-spacing:3px;font-size:11px;color:#e8ce91">مِفْتَاحُ الْعِلْمِ</div>
+  <h1>MIFTAH AL-ILM</h1>
+  <p>Ключ к знаниям</p>
+  <p>Изучай Коран, Сунну и исламские науки последовательно, с проверкой источников.</p>
+  <label for="entryName" style="color:#d6e4dc;text-align:left">Как к тебе обращаться? (необязательно)</label>
+  <input id="entryName" type="text" maxlength="30" placeholder="Имя или псевдоним">
+  <button class="btn" id="enterApp">Начать обучение</button>
+  <p class="entry-note">Это локальный экран приветствия, а не регистрация и не защищённый аккаунт. Имя и прогресс сохраняются только в браузере этого устройства.</p>
+ </div>
+</div>
+
+<div class="app">
+<header>
+ <div class="top">
+  <div class="brand"><div class="logo">۞</div><div><b>MIFTAH AL-ILM</b><small>مِفْتَاحُ الْعِلْمِ · КЛЮЧ К ЗНАНИЯМ</small></div></div>
+  <button id="themeBtn" aria-label="Сменить тему">◐ Тема</button>
+ </div>
+ <div class="hero"><div class="eyebrow">اقرأ · تعلّم · اعمل</div><h1>Путь к знанию<br>начинается с основы.</h1><p>Коран, достоверная Сунна и исламские науки — с указанием первоисточников, точных ссылок и уважением к научной ответственности.</p></div>
+</header>
+<main>
+<nav class="nav" id="nav">
+ <button class="active" data-page="home">Главная</button><button data-page="quran">Коран</button><button data-page="sunnah">Сунна</button><button data-page="study">Науки</button><button data-page="arabic">Арабский</button><button data-page="review">Повторение</button><button data-page="seerah">Сира</button><button data-page="plan">Обучение</button><button data-page="prayer">Намаз</button><button data-page="qibla">Кибла</button><button data-page="library">Источники</button><button data-page="notes">Заметки</button>
+</nav>
+
+<section id="home" class="section active">
+ <div class="grid">
+  <div class="card span-8"><span class="pill">مِفْتَاحُ الْعِلْمِ · MIFTAH AL-ILM</span><h2 style="margin-top:10px">Ассаляму алейкум<span id="userGreeting"></span></h2><p class="muted">Это основа приложения. Твой прогресс и заметки сохраняются на этом устройстве.</p><div class="actions"><button class="btn" data-go="quran">Открыть Коран</button><button class="btn secondary" data-go="study">Перейти к наукам</button></div></div>
+  <div class="card span-4"><div class="muted small">ТВОЙ УЧЕБНЫЙ ПРОГРЕСС</div><div class="stat" id="doneCount">0</div><div class="muted small">отмеченных уроков</div><div class="progress"><i id="progressBar"></i></div><button class="btn secondary" data-go="plan">Продолжить обучение</button></div>
+  <div class="card span-6"><h3>Основные направления</h3><div class="item">📖 Коран и тафсир</div><div class="item">🧭 Акыда и таухид</div><div class="item">⚖️ Фикх и усуль</div><div class="item">📚 Хадисоведение и арабский</div></div>
+  <div class="card span-6"><h3>Новые учебные инструменты</h3><div class="item">🗣️ Арабский язык — словарь и грамматика</div><div class="item">🧠 Повторение — карточки и мини-тесты</div><div class="item">📜 Сира — хронология и источники</div><div class="actions"><button class="btn secondary" data-go="review">Начать повторение</button><button class="btn ghost" data-go="arabic">Арабский</button></div></div>
+  <div class="card span-6"><h3>Принцип достоверности</h3><p class="muted">У каждого учебного материала должны быть источник, автор, издание и точная ссылка. Спорные вопросы отмечаются как спорные, а не выдаются за единогласное мнение.</p><div class="notice">Транскрипция помогает ориентироваться, но не заменяет чтение арабского текста и обучение у преподавателя.</div></div>
+ </div>
+</section>
+
+<section id="quran" class="section">
+ <div class="grid">
+  <div class="card span-12"><h2>Чтение Корана</h2><p class="muted">Арабский текст — издание Uthmani; перевод смыслов — Эльмир Кулиев. Данные загружаются из AlQuran Cloud, поэтому для чтения нужен интернет.</p>
+   <div class="row"><div><label for="surahSelect">Сура</label><select id="surahSelect"><option value="1">Загрузка списка сур…</option></select></div><div><label for="quranSearch">Поиск по переводу</label><input id="quranSearch" type="search" placeholder="Например: милость, терпение"></div></div>
+   <div class="actions"><button class="btn" id="loadSurah">Открыть суру</button><button class="btn secondary" id="searchQuran">Искать по Корану</button><button class="btn ghost" id="showBookmarks">Закладки</button><button class="btn ghost" id="showMemorized">Выученные аяты</button></div>
+   <p class="small muted" id="quranStatus" aria-live="polite">Подключение к библиотеке Корана…</p>
+  </div>
+  <div class="card span-12" id="quranResults"><p class="muted">Выбери суру и нажми «Открыть суру».</p></div>
+  <div class="card span-12"><h3>О чтении</h3><div class="notice">Перевод Кулиева — перевод смыслов, а не сам Коран. Для правильного произношения слушай чтение квалифицированного кари и учись у преподавателя. Аудио и полный текст требуют подключения к интернету.</div></div>
+ </div>
+<div class="card span-12">
+ <h3>Основы знаний о Коране</h3>
+ <p class="muted">Краткие вводные заметки. Для подробного изучения открывай тафсиры и книги по علوم القرآن, сверяй цитаты и обращайся к преподавателю.</p>
+ <div class="quran-study-grid">
+  <details><summary>Что такое Коран?</summary><p>Коран — речь Аллаха, ниспосланная Пророку Мухаммаду ﷺ через Джибриля, переданная общине массовой непрерывной передачей и читаемая как поклонение. Перевод передаёт смысл, но не заменяет арабский текст.</p><p class="small muted">Основа для изучения: Коран 26:192–195; 17:106.</p></details>
+  <details><summary>Постепенное ниспослание</summary><p>Коран ниспосылался не одним целым, а постепенно на протяжении пророческой миссии. В Коране упоминается мудрость укрепления сердца Пророка ﷺ и последовательного чтения.</p><p class="small muted">См. Коран 17:106 и 25:32.</p></details>
+  <details><summary>Мекканские и мединские откровения</summary><p>В распространённой терминологии мекканским называют ниспосланное до хиджры, а мединским — после хиджры. Это определение связано с периодом, а не обязательно с географическим местом ниспослания.</p></details>
+  <details><summary>Собирание и сохранение</summary><p>Изучай отдельно запись откровения при жизни Пророка ﷺ, собирание Корана при Абу Бакре и унификацию мусхафов при Усмане رضي الله عنهما. Не смешивай эти исторические этапы.</p></details>
+  <details><summary>Тафсир и та'виль</summary><p>Тафсир — разъяснение смыслов аятов. При чтении учитывают Коран, достоверную Сунну, арабский язык, контекст и разъяснения ранних поколений и признанных муфассиров.</p></details>
+  <details><summary>Асбаб ан-нузуль</summary><p>Сообщения о причинах ниспослания помогают понять контекст отдельных аятов. Не каждому аяту соответствует отдельная достоверно установленная причина; сведения необходимо проверять по иснаду и источнику.</p></details>
+  <details><summary>Таджвид и чтение</summary><p>Таджвид изучает правильное произношение букв, их качества, правила чтения и остановки. Одного текста недостаточно: чтение нужно слушать и исправлять у квалифицированного преподавателя.</p></details>
+  <details><summary>Кирааты и риваяты</summary><p>Кирааты — признанные способы чтения Корана, передаваемые установленными путями. Риваят — передача конкретного чтения от одного из имамов-кура. Не следует смешивать кираат, риваят и отдельный путь передачи (тарик).</p></details>
+ </div>
+ <div class="notice" style="margin-top:12px">Для расширения раздела добавим отдельные карточки по каждому термину, выдержки из проверенных тафсиров, ссылки на аяты и тесты. Здесь пока только вводный конспект.</div>
+</div>
+
+
+ 
+</section>
+
+<section id="sunnah" class="section">
+ <div class="grid">
+  <div class="card span-12">
+   <h2>Библиотека Сунны</h2>
+   <p class="muted">Встроенное чтение сейчас экспериментальное и зависит от внешнего API. Для русскоязычного изучения ниже добавлены тематические карточки со смысловым пересказом и указанием источника.</p>
+   <div class="hadith-book-grid">
+    <button class="hadith-book" data-hadith-book="bukhari"><b>صحيح البخاري</b><span>Сахих аль-Бухари</span><small>Имам Мухаммад ибн Исмаиль аль-Бухари</small></button>
+    <button class="hadith-book" data-hadith-book="muslim"><b>صحيح مسلم</b><span>Сахих Муслим</span><small>Имам Муслим ибн аль-Хаджжадж</small></button>
+    <button class="hadith-book" data-external="https://sunnah.com/abudawud"><b>سنن أبي داود</b><span>Сунан Абу Дауд</span><small>Открыть справочный каталог</small></button>
+    <button class="hadith-book" data-external="https://sunnah.com/tirmidhi"><b>جامع الترمذي</b><span>Джами ат-Тирмизи</span><small>Открыть справочный каталог</small></button>
+    <button class="hadith-book" data-external="https://sunnah.com/nasai"><b>سنن النسائي</b><span>Сунан ан-Насаи</span><small>Открыть справочный каталог</small></button>
+    <button class="hadith-book" data-external="https://sunnah.com/ibnmajah"><b>سنن ابن ماجه</b><span>Сунан Ибн Маджа</span><small>Открыть справочный каталог</small></button>
+   </div>
+  </div>
+  <div class="card span-12">
+   <h3 id="hadithBookTitle">Поиск и чтение хадисов</h3>
+   <p class="small muted">Выбери сборник выше. Можно открыть хадис по номеру или искать по арабскому тексту и темам, если API найдёт совпадение.</p>
+   <div class="hadith-tools">
+    <div><label for="hadithBook">Сборник</label><select id="hadithBook"><option value="bukhari">Сахих аль-Бухари</option><option value="muslim">Сахих Муслим</option></select></div>
+    <div><label for="hadithNumber">Номер хадиса</label><input id="hadithNumber" type="number" min="1" placeholder="Например, 1"></div>
+    <div class="wide"><label for="hadithSearch">Поиск по тексту или теме</label><input id="hadithSearch" type="search" placeholder="Например: الصلاة، النية، العلم"></div>
+   </div>
+   <div class="actions"><button class="btn" id="loadHadith">Открыть хадис</button><button class="btn secondary" id="searchHadith">Искать</button><button class="btn ghost" id="randomHadith">Случайный хадис</button></div>
+   <p id="hadithStatus" class="status" aria-live="polite">Выбери сборник и номер или выполни поиск.</p>
+   <div id="hadithResults"><p class="muted">Здесь появятся найденные материалы.</p></div>
+  </div>
+  <div class="card span-12">
+   <h3>Как читать хадис правильно</h3>
+   <div class="notice">Проверяй название сборника, главу, номер и конкретную систему нумерации. В «Сахих аль-Бухари» и «Сахих Муслим» хадисы могут повторяться в разных главах. Не делай самостоятельных правовых выводов только по краткому переводу.</div>
+   <p class="small muted">Внешний API может менять доступность и формат ответа; встроенный поиск не является гарантированным полным каталогом. Русский смысловой пересказ в тематических карточках не заменяет опубликованный перевод.</p>
+   <p class="small"><a href="https://sunnah.com/" target="_blank" rel="noopener">Sunnah.com — каталог сборников</a> · <a href="https://sahih-al-bukhari.com/api/" target="_blank" rel="noopener">Описание API и лицензий</a></p>
+  </div>
+ </div>
+
+<div class="card span-12">
+  <h3>Изучение хадисов по темам</h3>
+  <p class="muted">Это краткая передача смысла на русском, а не дословный перевод арабского матна. Нумерация может различаться между изданиями.</p>
+  <div class="quran-study-grid">
+   <details><summary>Намерение и искренность</summary><p><b>Смысл:</b> ценность дела связана с намерением человека; каждому достанется то, что он намеревался совершить.</p><p class="small muted">Источник: Сахих аль-Бухари, начало сборника; также Сахих Муслим, Китаб аль-Имара. Хадис о намерениях.</p><p><b>Изучи:</b> намерение, искренность и показуху.</p></details>
+   <details><summary>Желать брату добра</summary><p><b>Смысл:</b> полнота веры связана с тем, чтобы желать своему брату того добра, которого человек желает себе.</p><p class="small muted">Источник: Сахих аль-Бухари и Сахих Муслим, Китаб аль-Иман. В распространённой нумерации аль-Бухари часто № 13.</p><p><b>Изучи:</b> доброжелательность и отсутствие зависти.</p></details>
+   <details><summary>Говорить благое или молчать</summary><p><b>Смысл:</b> верующему следует говорить хорошее или воздерживаться от речи, которая не приносит добра.</p><p class="small muted">Источник: Сахих аль-Бухари и Сахих Муслим, хадис о вере в Аллаха и Последний день.</p><p><b>Изучи:</b> ответственность за слова, сплетни и ложь.</p></details>
+   <details><summary>Путь к знанию</summary><p><b>Смысл:</b> тому, кто идёт путём в поисках знания, Аллах облегчает путь к Раю.</p><p class="small muted">Источник: Сахих Муслим, Китаб аз-Зикр ва-д-Дуа ва-т-Тауба ва-ль-Истигфар. Нумерацию сверяй по изданию.</p><p><b>Изучи:</b> намерение и адаб ученика.</p></details>
+   <details><summary>Милосердие к людям</summary><p><b>Смысл:</b> проявляющие милосердие получают милость; в хадисе содержится наставление быть милосердными к тем, кто на земле.</p><p class="small muted">Источник: Сунан ат-Тирмизи, главы о благочестии. Формулировку и оценку сверяй по изданию.</p><p><b>Изучи:</b> милость и мягкость.</p></details>
+   <details><summary>Здоровье и свободное время</summary><p><b>Смысл:</b> многие люди недооценивают два блага — здоровье и свободное время.</p><p class="small muted">Источник: Сахих аль-Бухари, Китаб ар-Рикак; часто № 6412 в распространённой нумерации.</p><p><b>Изучи:</b> благодарность и разумное использование времени.</p></details>
+  </div>
+  <div class="notice" style="margin-top:12px">Карточки помогают понять тему, но не заменяют полный арабский текст, проверенный перевод и шарх. Не используй краткий пересказ как самостоятельное доказательство для фетвы.</div>
+ </div>
+
+</section>
+
+
+<section id="arabic" class="section">
+ <div class="grid">
+  <div class="card span-12">
+   <h2>Арабский язык</h2>
+   <p class="muted">Начальный учебный маршрут: чтение, словарь и основы грамматики. Транскрипция дана только как подсказка — старайся читать арабское написание.</p>
+   <div class="learning-chip">الحروف والحركات · Буквы и огласовки</div><div class="learning-chip">المفردات · Словарь</div><div class="learning-chip">النحو · Нахв</div><div class="learning-chip">الصرف · Сарф</div>
+  </div>
+  <div class="card span-6">
+   <h3>Основные темы</h3>
+   <details open><summary>Части речи</summary><p><b>اِسْمٌ (исм)</b> — имя; <b>فِعْلٌ (филь)</b> — глагол; <b>حَرْفٌ (харф)</b> — частица. Это базовое деление в арабской грамматике.</p></details>
+   <details><summary>Огласовки</summary><p>Фатха обычно передаёт краткий звук «а», касра — «и», дамма — «у». Сукун указывает на отсутствие краткой гласной после согласной, шадда — удвоение согласной. Долгота гласных требует отдельной практики.</p></details>
+   <details><summary>Мужской и женский род</summary><p>Частый признак женского рода — ة (та-марбута), но это не универсальное правило. Род существительного нужно учить вместе со словом и проверять по словарю.</p></details>
+   <details><summary>Нахв и сарф</summary><p>Нахв изучает роль слова в предложении и грамматические окончания. Сарф изучает формы и словообразование. Начинай с коротких предложений и простых глагольных форм.</p></details>
+  </div>
+  <div class="card span-6">
+   <h3>Источники для обучения</h3>
+   <div class="item"><b>«Аль-Аджуррумийя»</b><p class="small muted">Краткий классический матн для начального изучения нахва.</p></div>
+   <div class="item"><b>Арабско-русский словарь</b><p class="small muted">Проверяй значение слова, форму множественного числа и примеры употребления.</p></div>
+   <div class="item"><b>Практика с преподавателем</b><p class="small muted">Произношение и разговорную речь нужно регулярно проверять устно.</p></div>
+   <div class="actions"><a class="btn secondary" href="https://www.lisaanmasry.org/" target="_blank" rel="noopener">Материалы по арабскому</a></div>
+  </div>
+ </div>
+</section>
+
+<section id="review" class="section">
+ <div class="grid">
+  <div class="card span-12">
+   <h2>Повторение знаний</h2>
+   <p class="muted">Карточки помогают повторять арабские слова и основные термины. Отметки сохраняются только в этом браузере. Это учебный тренажёр, не проверка религиозной компетентности.</p>
+   <div class="row"><div><label for="reviewCategory">Категория</label><select id="reviewCategory"><option value="all">Все карточки</option><option value="arabic">Арабские слова</option><option value="terms">Исламские термины</option></select></div><div><label>Прогресс</label><div class="stat" id="reviewProgress">0 / 0</div></div></div>
+   <div class="flashcard" id="flashcard"><div class="hint">Карточка загрузится после открытия раздела</div></div>
+   <p class="small muted" id="reviewStatus" aria-live="polite">Нажми «Показать ответ», чтобы проверить себя.</p>
+   <div class="actions"><button class="btn" id="revealCard">Показать ответ</button><button class="btn secondary" id="knowCard">Знаю</button><button class="btn ghost" id="againCard">Повторить позже</button><button class="btn ghost" id="nextCard">Следующая</button></div>
+  </div>
+  <div class="card span-6">
+   <h3>Мини-тест</h3>
+   <p class="muted small">Один вопрос за раз. Выбирай ответ и смотри пояснение.</p>
+   <div id="miniQuiz"><button class="btn secondary" id="startQuiz">Начать тест</button></div>
+  </div>
+  <div class="card span-6">
+   <h3>Как повторять</h3>
+   <ol class="list"><li>Сначала попробуй вспомнить значение без подсказки.</li><li>Открой ответ и проверь себя.</li><li>Сложные карточки повторяй чаще.</li><li>Периодически возвращайся к уже знакомому материалу.</li></ol>
+   <div class="notice">Система хранит отметки «знаю» и «повторить позже» на этом устройстве. Она не оценивает произношение или правильность чтения.</div>
+  </div>
+ </div>
+</section>
+
+<section id="seerah" class="section">
+ <div class="grid">
+  <div class="card span-12">
+   <h2>Сира Пророка ﷺ</h2>
+   <p class="muted">Краткая ориентировочная хронология. Некоторые даты и детали ранних событий обсуждаются историками; не воспринимай каждую дату как бесспорную.</p>
+   <div class="timeline-item"><b>Рождение и ранние годы</b><p class="small muted">Пророк Мухаммад ﷺ родился в Мекке в год Слона, согласно распространённой традиции.</p></div>
+   <div class="timeline-item"><b>Начало откровения</b><p class="small muted">Первое откровение было ниспослано в пещере Хира. Начался период пророческой миссии.</p></div>
+   <div class="timeline-item"><b>Мекканский призыв</b><p class="small muted">Призыв к таухиду, терпение перед испытаниями и обучение первых мусульман.</p></div>
+   <div class="timeline-item"><b>Хиджра в Медину</b><p class="small muted">Переселение стало важнейшим поворотом в истории мусульманской общины; с хиджры начинается исламское летоисчисление.</p></div>
+   <div class="timeline-item"><b>Община Медины</b><p class="small muted">Установление общественных отношений, братства, поклонения и правовых норм в мединский период.</p></div>
+   <div class="timeline-item"><b>Прощальное паломничество</b><p class="small muted">В последний год жизни Пророк ﷺ совершил хадж и обратился к мусульманам с наставлениями.</p></div>
+   <div class="timeline-item"><b>Смерть Пророка ﷺ</b><p class="small muted">Пророк ﷺ умер в Медине в 11 году хиджры. Мусульмане продолжают следовать Корану и его достоверной Сунне.</p></div>
+  </div>
+
+  <div class="card span-12">
+   <h3>Подробный курс сиры: от Мекки до Медины</h3>
+   <p class="muted">Открывай главы по порядку. Даты и отдельные рассказы ранних биографов требуют проверки и сопоставления источников.</p>
+   <div class="quran-study-grid">
+    <details><summary>1. Аравия до пророчества</summary><p>Аравийское общество включало племенные связи, торговлю и разные религиозные практики. В Мекке находилась Кааба, связанная с наследием Ибрахима и Исмаиля; со временем среди арабов распространились формы многобожия.</p><p class="small muted">Основа: Коран 3:96–97; 106:1–4; ранние главы сиры Ибн Хишама.</p></details>
+    <details><summary>2. Родословная и рождение</summary><p>Мухаммад ﷺ происходил из рода Бану Хашим племени Курайш. Он родился в Мекке; традиционное название года его рождения — год Слона. Точная календарная дата обсуждается.</p><p class="small muted">Источники: Ибн Хишам; Ибн Касир, аль-Бидая ва-н-нихая.</p></details>
+    <details><summary>3. Детство и юность</summary><p>После ранней утраты родителей Пророк ﷺ находился под заботой родственников: деда ‘Абд аль-Мутталиба, а затем дяди Абу Талиба. Позднее он занимался торговлей и был известен правдивостью и надёжностью.</p><p class="small muted">Источники: Ибн Хишам; Коран 93:6–8.</p></details>
+    <details><summary>4. Брак с Хадиджей رضي الله عنها</summary><p>До начала откровения Пророк ﷺ вступил в брак с Хадиджей رضي الله عنها. Она поддерживала его и стала первой уверовавшей в его пророческую миссию.</p><p class="small muted">Источники: Ибн Хишам; Сахих аль-Бухари, начало раздела откровения.</p></details>
+    <details><summary>5. Первое откровение в Хира</summary><p>В пещере Хира к Пророку ﷺ пришёл Джибриль عليه السلام с первыми аятами суры аль-‘Аляк. После этого он вернулся к Хадидже رضي الله عنها, которая поддержала его.</p><p class="small muted">Основа: Коран 96:1–5; Сахих аль-Бухари, Китаб Бад’ аль-Вахй.</p></details>
+    <details><summary>6. Первые уверовавшие</summary><p>Среди первых уверовавших были Хадиджа رضي الله عنها, Абу Бакр, ‘Али и Зайд ибн Хариса رضي الله عنهم. Ранние источники могут по-разному излагать очередность отдельных людей.</p><p class="small muted">Источники: Ибн Хишам; Ибн Касир.</p></details>
+    <details><summary>7. Открытый призыв</summary><p>Пророк ﷺ открыто призвал соплеменников поклоняться одному Аллаху. Часть влиятельных мекканцев отвергла призыв, затрагивавший религиозные и общественные устои.</p><p class="small muted">Основа: Коран 15:94; 26:214; сура 111.</p></details>
+    <details><summary>8. Испытания первых мусульман</summary><p>Некоторые из первых мусульман подвергались давлению и преследованиям, особенно люди без сильной племенной защиты. Пророк ﷺ продолжал призыв и поддерживал общину.</p><p class="small muted">Источники: ранние книги сиры; Коран 16:106 и 29:2–3.</p></details>
+    <details><summary>9. Переселение в Эфиопию</summary><p>Часть мусульман переселилась в Эфиопию, где правил справедливый негус. Это переселение стало поиском безопасности для верующих; ранние источники приводят рассказ о выступлении Джа‘фара ибн Абу Талиба.</p><p class="small muted">Источники: Ибн Хишам; Ибн Касир.</p></details>
+    <details><summary>10. Бойкот и год печали</summary><p>Бану Хашим и мусульмане пережили тяжёлый период бойкота. Позднее умерли Хадиджа رضي الله عنها и Абу Талиб. Этот период называют годом печали; точную хронологию следует сопоставлять.</p><p class="small muted">Источники: Ибн Хишам; Ибн Касир.</p></details>
+    <details><summary>11. Поездка в Таиф</summary><p>Пророк ﷺ отправился в Таиф, надеясь найти поддержку призыву, но его призыв не был принят. Этот эпизод изучают как пример терпения и продолжения миссии.</p><p class="small muted">Источники: сообщения сиры; хадис ‘Аиши о встрече с ангелом гор в Сахих аль-Бухари и Сахих Муслим.</p></details>
+    <details><summary>12. Исра и Мирадж</summary><p>Коран сообщает о ночном переносе раба Аллаха от Заповедной мечети к мечети аль-Акса. В достоверной Сунне приводятся сообщения о вознесении и предписании молитвы.</p><p class="small muted">Основа: Коран 17:1; Сахих аль-Бухари и Сахих Муслим, сообщения о Мирадж.</p></details>
+    <details><summary>13. Присяги ‘Акабы и хиджра</summary><p>Люди из Ясриба приняли ислам и дали присяги Пророку ﷺ. Затем мусульмане стали переселяться, а сам Пророк ﷺ совершил хиджру вместе с Абу Бакром رضي الله عنه.</p><p class="small muted">Основа: Коран 9:40; ранние главы сиры Ибн Хишама.</p></details>
+    <details><summary>14. Прибытие в Медину и братство</summary><p>В Медине Пророк ﷺ построил мечеть и укреплял отношения между переселенцами и ансарами. Мечеть стала местом молитвы, обучения и общественной жизни.</p><p class="small muted">Источники: Ибн Хишам; Сахих аль-Бухари, главы о достоинствах ансаров.</p></details>
+    <details><summary>15. Бадр и Ухуд</summary><p>Бадр стал важным событием раннего мединского периода. При Ухуде мусульмане пережили тяжёлое испытание. Коран разбирает уроки Ухуда, включая дисциплину и последствия ослушания указания.</p><p class="small muted">Основа: Коран 3:121–180; 8:5–19.</p></details>
+    <details><summary>16. Битва у рва и Худайбия</summary><p>Во время битвы у рва Медина столкнулась с угрозой союзных сил. Позднее был заключён договор Худайбии, открывший путь к дальнейшему распространению ислама.</p><p class="small muted">Основа: Коран 33:9–27; 48:1–3; Сахих аль-Бухари, сообщения о Худайбии.</p></details>
+    <details><summary>17. Послания правителям</summary><p>После Худайбии Пророк ﷺ направлял послания некоторым правителям и продолжал призыв. Детали отдельных писем следует проверять по источникам и надёжности сообщений.</p><p class="small muted">Источники: Сахих аль-Бухари, главы о посланиях; ранние книги сиры.</p></details>
+    <details><summary>18. Завоевание Мекки</summary><p>После нарушения условий договора мусульмане вошли в Мекку. Известные сообщения сиры описывают проявленную Пророком ﷺ милость. Кааба была очищена от идолов.</p><p class="small muted">Источники: Ибн Хишам; Ибн Касир; хадисные сообщения о завоевании Мекки.</p></details>
+    <details><summary>19. Хунайн и прощальный хадж</summary><p>После завоевания Мекки произошли события Хунайна, затем прибывали делегации из разных областей Аравии. В последний год жизни Пророк ﷺ совершил прощальный хадж и наставлял мусульман.</p><p class="small muted">Основа: Коран 9:25–27; сура 110; Сахих Муслим, хадисы о хадже Пророка ﷺ.</p></details>
+    <details><summary>20. Последние дни и наследие</summary><p>Пророк ﷺ заболел и умер в Медине в 11 году хиджры. Сподвижники продолжили сохранять и передавать Коран и Сунну. Мухаммад ﷺ — последний пророк.</p><p class="small muted">Основа: Коран 33:40; Сахих аль-Бухари и Сахих Муслим, сообщения о последних днях Пророка ﷺ.</p></details>
+   </div>
+   <div class="notice" style="margin-top:12px">Различай кораническое или достоверное хадисное основание, раннее историческое сообщение и спорную дату. Не приписывай Пророку ﷺ точные слова без проверяемого источника.</div>
+  </div>
+  <div class="card span-6">
+   <h3>С чего изучать сиру</h3>
+   <ul class="list"><li>Ибн Хишам — «Ас-Сира ан-набавийя».</li><li>Ибн Касир — «Аль-Бидая ва-н-нихая» (раздел о сире).</li><li>Проверенные исследования с указанием источников ранних сообщений.</li></ul>
+  </div>
+  <div class="card span-6">
+   <h3>Метод изучения</h3>
+   <p class="muted">Для каждого события записывай источник, вариант датировки и оценку сообщения, если она доступна. Сира — историческая дисциплина: не все сообщения в ранних хрониках имеют одинаковую степень достоверности.</p>
+   <div class="notice">Не приписывай Пророку ﷺ слова или поступки без проверяемого источника.</div>
+  </div>
+ </div>
+</section>
+
+<section id="study" class="section">
+ <div class="card"><h2>Исламские науки</h2><p class="muted">Выбери направление и открой вводные уроки. Материалы обозначены как учебное введение, а не как фетвы.</p><input class="course-search" id="courseSearch" type="search" placeholder="Поиск по курсам..."><div class="module-list" id="scienceList"></div></div>
+</section>
+
+<section id="plan" class="section">
+ <div class="grid">
+  <div class="card span-8"><h2>План обучения</h2><p class="muted">Отмечай пройденные направления. Состояние хранится локально в браузере.</p><div id="lessonList"></div></div>
+  <div class="card span-4"><h3>Твой прогресс</h3><div class="stat" id="planPercent">0%</div><div class="progress"><i id="planBar"></i></div><p class="small muted">Отметки сохраняются на этом устройстве. При очистке данных браузера они могут удалиться.</p><button class="btn secondary" id="resetProgress">Сбросить отметки</button></div>
+ </div>
+</section>
+
+<section id="prayer" class="section">
+ <div class="grid">
+  <div class="card span-6"><h2>Время намаза</h2><p class="muted">Автоматический расчёт по координатам. Разрешение геолокации запрашивается только после нажатия кнопки.</p>
+   <div class="actions"><button class="btn" id="autoPrayer">Определить местоположение и рассчитать</button></div>
+   <p class="small muted" id="prayerAutoStatus" aria-live="polite">Местоположение ещё не определено.</p>
+   <div class="row"><div><label>Фаджр</label><input type="time" id="fajr"></div><div><label>Зухр</label><input type="time" id="dhuhr"></div></div>
+   <div class="row"><div><label>Аср</label><input type="time" id="asr"></div><div><label>Магриб</label><input type="time" id="maghrib"></div></div>
+   <label>Иша</label><input type="time" id="isha"><div class="actions"><button class="btn secondary" id="saveTimes">Сохранить расписание вручную</button></div><p class="small muted" id="timeStatus">Времена не заданы.</p>
+  </div>
+  <div class="card span-6"><h3>Настройки и точность</h3>
+   <label for="calcMethod">Метод расчёта</label><select id="calcMethod"><option value="3">Muslim World League</option><option value="14">Духовное управление мусульман России</option><option value="1">University of Islamic Sciences, Karachi</option><option value="2">ISNA</option><option value="5">Egyptian General Authority</option></select>
+   <label for="asrSchool">Расчёт Асра</label><select id="asrSchool"><option value="1" selected>Ханафитский (коэффициент 2)</option><option value="0">Стандартный (коэффициент 1)</option></select>
+   <div class="notice">Расписание рассчитывается сервисом AlAdhan. Метод и местные поправки могут отличаться от расписания мечети в твоём городе. Сверяй время с местным религиозным управлением; приложение не заменяет его календарь.</div>
+   <p class="small muted">Источник расчёта: <a href="https://aladhan.com/prayer-times-api" target="_blank" rel="noopener">AlAdhan Prayer Times API</a>.</p>
+  </div>
+ </div>
+</section>
+<section id="qibla" class="section">
+ <div class="grid">
+  <div class="card span-6"><h2>Направление Киблы</h2><p class="muted">Для расчёта нужно разрешить доступ к геолокации. Для компаса нужен датчик ориентации, поддерживаемый браузером.</p><div class="stat" id="qiblaDegree">—°</div><div id="qiblaText" class="muted">Нажми «Определить направление».</div><div class="actions"><button class="btn" id="locateBtn">Определить направление</button><button class="btn secondary" id="compassBtn">Включить компас</button></div></div>
+  <div class="card span-6"><div style="font-size:64px;text-align:center;padding:12px" id="compassRose">🧭</div><div class="notice">Компас телефона может ошибаться рядом с металлом, магнитами и электроникой. Поверни устройство для калибровки и проверь направление по надёжному ориентиру.</div></div>
+ </div>
+</section>
+
+<section id="library" class="section">
+ <div class="card"><h2>Библиотека источников</h2><p class="muted">Справочник используемых цифровых источников и классических трудов. Внешние сервисы требуют интернет-соединения.</p>
+  <div class="item"><b>Текст Корана и перевод смыслов</b><p class="small muted">AlQuran Cloud API: арабский текст quran-uthmani; русский перевод ru.kuliev (Эльмир Кулиев). Перевод не является самим Кораном. <a class="source-link" href="https://alquran.cloud/api" target="_blank" rel="noopener">Документация API</a> · <a class="source-link" href="https://alquran.cloud/credits" target="_blank" rel="noopener">Сведения о переводчиках</a>.</p></div>
+  <div class="item"><b>Сборники хадисов</b><p class="small muted">Для «Сахих аль-Бухари» и «Сахих Муслим» подключён отдельный API арабского текста и метаданных. Sunnah.com остаётся внешним каталогом для сверки глав и переводов. Нумерация зависит от издания.</p></div>
+  <div class="item"><b>Таджвид и кирааты</b><p class="small muted">Ибн аль-Джазари: «ан-Нашр фи аль-кираат аль-ашр», «аль-Мукаддима аль-Джазарийя». Для углублённого изучения нужны проверенные издания и устная передача.</p></div><div class="item"><b>Тафсир</b><p class="small muted">Ат-Табари: «Джами‘ аль-баян»; Ибн Касир: «Тафсир аль-Куран аль-‘азым»; ас-Са‘ди: «Тайсир аль-Карим ар-Рахман».</p></div>
+  <div class="item"><b>Онлайн-ресурсы для сверки</b><p class="small muted"><a class="source-link" href="https://quran.com/" target="_blank" rel="noopener">Quran.com</a> — чтение Корана и доступные переводы/тафсиры; <a class="source-link" href="https://tafsir.app/" target="_blank" rel="noopener">Tafsir.app</a> — поиск по тафсирам; <a class="source-link" href="https://sunnah.com/" target="_blank" rel="noopener">Sunnah.com</a> — каталоги хадисов.</p></div>
+  <div class="notice">Список названий не означает, что тексты книг уже встроены в приложение. Внешние сайты могут менять доступность, переводы и нумерацию. Проверяй конкретное издание и автора.</div>
+ </div>
+</section>
+
+<section id="notes" class="section">
+ <div class="card"><h2>Личные заметки</h2><p class="muted">Записывай вопросы, выводы и темы для повторения. Заметки остаются в браузере на этом устройстве.</p><label>Новая заметка</label><textarea id="noteInput" placeholder="Напиши заметку или вопрос..."></textarea><div class="actions"><button class="btn" id="addNote">Сохранить заметку</button></div><div id="notesList"></div></div>
+</section>
+</main>
+<footer>MIFTAH AL-ILM · Учебный проект · Проверяй знания по первоисточникам и у квалифицированных преподавателей.</footer>
+<div class="detail-panel" id="detailPanel" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+ <div class="detail-box">
+  <button class="detail-close" id="detailClose" type="button">Закрыть ✕</button>
+  <h2 id="detailTitle">Раздел</h2>
+  <div id="detailBody"></div>
+ </div>
+</div>
+</div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('ula2_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('ula2_'+k,JSON.stringify(v));return true}catch(e){console.warn('Локальное сохранение недоступно',e);return false}}};
+const pages=['home','quran','sunnah','study','arabic','review','seerah','plan','prayer','qibla','library','notes'];
+function go(id){$$('.section').forEach(x=>x.classList.toggle('active',x.id===id));$$('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
+$('#nav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b)go(b.dataset.page)});
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+$('#themeBtn').onclick=()=>{let t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;store.set('theme',t)};
+document.documentElement.dataset.theme=store.get('theme','light');
+const courseData={
+ 'Таухид и акыда':[
+  {title:'Что изучает акыда',text:'Акыда — совокупность основ вероубеждения. Вводный курс знакомит с тем, как мусульманские учёные систематизировали вопросы веры. Важно отличать основы, подтверждённые ясными текстами, от вопросов, в которых существует известное научное разногласие.',source:'Коран; Сахих аль-Бухари, хадис Джибриля (№ 50 в распространённой нумерации).'},
+  {title:'Столпы имана',text:'В хадисе Джибриля перечислены вера в Аллаха, Его ангелов, Писания, посланников, Последний день и предопределение — его добро и зло. Изучать каждый пункт следует вместе с соответствующими аятами и разъяснениями учёных.',source:'Сахих Муслим, Китаб аль-Иман, хадис Джибриля.'}
+ ],
+ 'Фикх':[
+  {title:'Что такое фикх',text:'Фикх — понимание практических шариатских норм, извлекаемых из подробных доказательств. В учебном сравнении необходимо указывать, к какому мазхабу относится мнение, приводить его доказательства и не выдавать один вывод за единогласный.',source:'Аль-Байдави, Минхадж аль-усуль; вводные разделы классических трудов по усуль аль-фикх.'},
+  {title:'Тахарат как раздел фикха',text:'Тахарат изучает очищение от ритуальной нечистоты и удаление физических загрязнений. Конкретные условия омовения, его нарушители и детали различаются в формулировках мазхабов, поэтому практические уроки нужно вести в рамках явно указанной школы.',source:'Классические главы ат-Тахара в признанных сборниках фикха; Коран 5:6.'}
+ ],
+ 'Хадисоведение':[
+  {title:'Иснад и матн',text:'Иснад — цепочка передатчиков, через которую передано сообщение. Матн — сам текст сообщения. При изучении хадиса рассматривают и цепочку, и текст, а не делают вывод только по одному признаку.',source:'Ибн ас-Салах, Мукаддима фи улум аль-хадис.'},
+  {title:'Почему важна атрибуция оценки',text:'Оценка хадиса должна быть привязана к конкретному исследователю и источнику. Один и тот же хадис может иметь разные оценки у учёных из-за различий в анализе цепочек и путей передачи. Нельзя самостоятельно приписывать хадису степень без основания.',source:'Ибн Хаджар аль-Аскаляни, Нухбат аль-фикар; Ибн ас-Салах, Мукаддима.'}
+ ],
+ 'Арабский язык':[
+  {title:'Нахв и сарф',text:'Нахв изучает грамматические отношения слов в предложении и окончания. Сарф изучает строение слова и его формы. Эти дисциплины дополняют друг друга при чтении классических арабских текстов.',source:'Аль-Аджуррумийя — начальный матн по нахву; вводные учебники по сарфу.'},
+  {title:'Части речи',text:'В традиционной арабской грамматике слова делятся на имя (исм), глагол (филь) и частицу (харф). Определение части речи помогает понять роль слова в предложении.',source:'Аль-Аджуррумийя, начальные главы.'}
+ ],
+ 'Усулюль-фикх':[
+  {title:'Задача усуль аль-фикх',text:'Усуль аль-фикх изучает общие принципы и методы, с помощью которых правоведы понимают доказательства и выводят практические нормы. Это не набор личных догадок и не замена изучению фикха.',source:'Классические введения в усуль аль-фикх, например аль-Варакат аль-Джувайни.'},
+  {title:'Основные источники',text:'Коран и Сунна занимают центральное место в исламском правоведении. Вопросы иджма, кыяса и других доказательств подробно разбираются в усульных школах; детали и условия их применения обсуждаются учёными.',source:'Аль-Джувайни, аль-Варакат; аш-Шафии, ар-Рисаля.'}
+ ],
+ 'Сира и история':[
+  {title:'Что изучает сира',text:'Сира изучает жизнь Посланника Аллаха ﷺ, его призыв, переселение, общество Медины и важнейшие события его жизни. Исторические сообщения нужно оценивать по источнику и надёжности передачи.',source:'Ибн Хишам, ас-Сира ан-набавийя (редакция сиры Ибн Исхака).'},
+  {title:'Работа с историческим сообщением',text:'При чтении сиры полезно записывать событие, источник сообщения и степень уверенности. Не все детали ранних исторических книг имеют одинаковую доказательную силу.',source:'Ибн Хишам, ас-Сира ан-набавийя; сопоставление ранних исторических источников.'}
+ ],
+ 'Нравственность и адаб':[
+  {title:'Ихляс',text:'Ихляс означает искренность намерения ради Аллаха. В обучении это означает стремиться к пользе знания и правильному действию, а не к показу перед людьми.',source:'Коран 98:5; Сахих аль-Бухари, хадис о намерениях (№ 1 в распространённой нумерации).'},
+  {title:'Адаб ученика',text:'К адабу знания относятся уважение к учителям, проверка услышанного, признание незнания и отказ от споров ради спора. Уважение не означает безусловное принятие любого утверждения без доказательств.',source:'Аль-Хатыб аль-Багдади, аль-Джами ли-ахляк ар-рави ва адаб ас-сами.'}
+ ],
+ 'Словарь терминов':[
+  {title:'Иман (إيمان)',text:'Иман — вера. В исламских науках термин подробно рассматривается в текстах Корана и Сунны, а также в трудах по акыде. Не следует сводить все богословские разногласия к одному короткому определению.',source:'Коран; хадис Джибриля в Сахих Муслим.'},
+  {title:'Иснад (إسناد)',text:'Иснад — указание цепочки, через которую передан хадис или сообщение. Изучение иснада помогает исследовать передачу и оценивать достоверность сообщения.',source:'Ибн ас-Салах, Мукаддима фи улум аль-хадис.'}
+ ],
+ 'Коранические науки — таджвид':[
+  {title:'Что изучает таджвид',text:'Таджвид — дисциплина о правильном произнесении букв Корана и соблюдении правил чтения. Она включает махраджи (места образования звуков), сыфаты (качества букв), правила соединения и остановки. Текстовое описание не заменяет устную проверку чтения.',source:'Ибн аль-Джазари, аль-Мукаддима аль-Джазарийя; ат-Тахдид фи аль-иткан ва-т-таджвид.'},
+  {title:'Махрадж и сыфат',text:'Махрадж — место выхода звука буквы; сыфат — её постоянное или проявляющееся качество. Сходные по месту образования буквы могут различаться по качествам, поэтому их нужно слушать и отрабатывать с учителем.',source:'Ибн аль-Джазари, аль-Мукаддима аль-Джазарийя.'},
+  {title:'Нун сакина и танвин',text:'Для нун сакина и танвина изучают четыре основных правила: изхар, идгам, икляб и ихфа. Их применение зависит от следующей буквы. В практическом чтении важно не преувеличивать гунну и не добавлять лишний звук.',source:'Классические главы ахкам ан-нун ас-сакина ва-т-танвин в учебниках таджвида; Ибн аль-Джазари.'},
+  {title:'Мим сакина',text:'Для мим сакина обычно выделяют ихфа шафави перед ب, идгам мими перед م и изхар шафави перед остальными буквами. Названия описывают способ соединения звуков, а точное произношение осваивается на слух.',source:'Классические главы ахкам аль-мим ас-сакина в учебниках таджвида.'},
+  {title:'Мадд',text:'Мадд означает удлинение звучания. В учебной классификации рассматривают естественный мадд и дополнительные виды мадда, связанные с хамзой или сукуном. Число харакатов зависит от конкретного вида и принятого пути передачи чтения.',source:'Ибн аль-Джазари, ан-Нашр фи аль-кираат аль-ашр; учебные матны таджвида.'},
+  {title:'Вакф и ибтида',text:'Вакф — остановка при чтении, ибтида — начало или возобновление чтения. Остановка должна сохранять смысл аята и не создавать неверное понимание. Знаки в мусхафе помогают, но требуют изучения.',source:'Ас-Саджанди, Китаб аль-вакф ва аль-ибтида; труды по расм и ضبط аль-мусхаф.'}
+ ],
+ 'Кирааты':[
+  {title:'Что такое кираат',text:'Кираат — переданный путь чтения Корана, который изучается через установленную передачу и правила. Различия канонических чтений не являются произвольными вариантами: они передаются через признанные цепочки и рассматриваются специалистами этой науки.',source:'Ибн аль-Джазари, ан-Нашр фи аль-кираат аль-ашр; Таййибат ан-Нашр.'},
+  {title:'Семь и десять кираатов',text:'В известной системе сначала широко изучались семь чтений, собранные Ибн Муджахидом. Позднее учёные подробно закрепили десять канонических чтений. Нельзя смешивать термин «семь ахруф» из хадисов с «семью кираатами» Ибн Муджахида: это разные темы.',source:'Ибн Муджахид, Китаб ас-саб‘а; Ибн аль-Джазари, ан-Нашр фи аль-кираат аль-ашр.'},
+  {title:'Имамы десяти чтений',text:'В распространённом перечне имамы: Нафи‘, Ибн Касир, Абу ‘Амр, Ибн ‘Амир, ‘Асым, Хамза, аль-Киса’и, Абу Джа‘фар, Я‘куб и Халаф аль-‘Ашир. У каждого чтения есть известные передатчики; их имена и пути передачи изучают отдельно, не по одной краткой таблице.',source:'Ибн аль-Джазари, ан-Нашр фи аль-кираат аль-ашр.'},
+  {title:'Хафс и Варш',text:'Хафс ‘ан ‘Асым и Варш ‘ан Нафи‘ — два известных риваята (передачи). В разных регионах распространены разные риваяты и особенности записи мусхафа. При сравнении нужно указывать конкретный риваят и не смешивать его правила с другим.',source:'Ибн аль-Джазари, ан-Нашр фи аль-кираат аль-ашр; ат-Тайсир фи аль-кираат ас-саб‘.'}
+ ],
+ 'Тафсир':[
+  {title:'Что такое тафсир',text:'Тафсир — разъяснение смыслов Корана. Среди важнейших подходов: толкование Корана Кораном, разъяснение Сунной, сообщения сподвижников и последующих ранних поколений, а также анализ арабского языка и контекста. Конкретные выводы следует связывать с именем муфассира и его книгой.',source:'Ибн Таймийя, Мукаддима фи усуль ат-тафсир; ас-Суюти, аль-Иткан фи улум аль-Куран.'},
+  {title:'Тафсир суры аль-Фатиха',text:'Аль-Фатиха содержит восхваление Аллаха, утверждение Его милости и власти в День воздаяния, посвящение поклонения и просьбу о прямом пути. Это краткое учебное изложение основных тем, а не полный тафсир каждого слова.',source:'Ат-Табари, Джами‘ аль-баян; Ибн Касир, Тафсир аль-Куран аль-‘азым; ас-Са‘ди, Тайсир аль-Карим ар-Рахман, тафсир суры 1.'},
+  {title:'Тафсир суры аль-Ихляс',text:'Сура аль-Ихляс утверждает единственность Аллаха и Его абсолютную самодостаточность, отвергая приписывание Ему происхождения, потомства или равных. Для более точного изучения нужно сопоставить объяснения муфассиров к каждому из четырёх аятов.',source:'Ибн Касир, Тафсир, сура 112; ат-Табари, Джами‘ аль-баян, сура 112.'},
+  {title:'Как читать тафсир',text:'Сначала определи аят и контекст, затем сравни несколько признанных тафсиров. Отмечай, где автор приводит сообщение, языковое объяснение или собственное предпочтение. Не превращай краткую заметку в самостоятельную фетву.',source:'Ибн Таймийя, Мукаддима фи усуль ат-тафсир; ас-Са‘ди, Тайсир аль-Карим ар-Рахман.'}
+ ],
+ 'Хифз — заучивание':[
+  {title:'Как устроить повторение',text:'Для хифза полезно разделять новый материал, недавнее повторение и старый материал. Регулярное повторение помогает удерживать выученное. Объём нового материала подбирают по возможностям и качеству чтения, а не по соревнованию с другими.',source:'Общие педагогические принципы заучивания; традиция устной передачи Корана через учителя.'},
+  {title:'Проверка заученного',text:'После самостоятельного повторения прочитай выученное учителю или компетентному проверяющему. Самопроверка по памяти полезна, но не всегда выявляет ошибки в огласовках, махраджах и остановках.',source:'Традиция талакки и мушафаһа в обучении чтению Корана; Ибн аль-Джазари, ан-Нашр.'},
+  {title:'План повторения',text:'Выбери суру и диапазон аятов, затем отмечай дату повторения и трудные места. Приложение сохранит список выученных ссылок локально на устройстве; это инструмент учёта, а не оценка качества чтения.',source:'Практический учебный план приложения; проверка чтения остаётся устной.'}
+ ]
+};
+
+courseData['Таухид и акыда'].push(
+ {title:'Таухид ар-рубубийя',text:'Таухид ар-рубубийя связан с утверждением, что Аллах — Единственный Творец, Владыка и Управляющий всем сущим. Изучай аяты о творении и управлении вместе с разъяснениями учёных.',source:'Коран 10:31; 39:62; 7:54. Для толкования: Ибн Касир и ас-Саади к указанным аятам.'},
+ {title:'Таухид аль-улюхийя',text:'Таухид аль-улюхийя означает посвящение поклонения одному Аллаху. В учебном разборе различай само поклонение, его виды и доказательства из откровения.',source:'Коран 1:5; 21:25; 16:36.'},
+ {title:'Имена и атрибуты Аллаха',text:'Имена и атрибуты Аллаха утверждаются на основании Корана и достоверной Сунны. При изучении важно следовать методологии признанных учёных, не уподоблять Аллаха творениям и не говорить о Нём без знания.',source:'Коран 42:11; 7:180; 17:36.'}
+);
+courseData['Фикх'].push(
+ {title:'Столпы и обязательные элементы намаза',text:'Изучай описание намаза по достоверным сообщениям и в рамках выбранного учебного подхода. В книгах фикха термины «столп», «обязанность» и «сунна» имеют технические определения, которые могут различаться между школами.',source:'Сахих аль-Бухари и Сахих Муслим: главы о намазе; признанные учебники фикха с указанием школы.'},
+ {title:'Как изучать разногласия',text:'При сравнении мнений фиксируй вопрос, позицию каждого учёного или мазхаба, доказательства и ответ на доводы другой стороны. Не называй вопрос единогласным без подтверждения и не превращай краткий обзор в личную фетву.',source:'Классические труды по ихтиляфу и усуль аль-фикх.'}
+);
+courseData['Хадисоведение'].push(
+ {title:'Сахих, хасан и даиф',text:'Это основные категории оценки хадисов в традиционной терминологии. При указании степени обязательно называй учёного и источник оценки: нельзя выдавать одну конкретную оценку за бесспорную для всех исследователей.',source:'Ибн ас-Салах, Мукаддима фи улум аль-хадис; Ибн Хаджар, Нухбат аль-фикар.'},
+ {title:'Шесть известных сборников',text:'К числу известных суннитских сборников относятся Сахих аль-Бухари, Сахих Муслим, Сунан Абу Дауд, Джами ат-Тирмизи, Сунан ан-Насаи и Сунан Ибн Маджа. Их состав, критерии авторов и оценки отдельных сообщений не одинаковы.',source:'Предисловия и методологические пояснения самих составителей; справочные каталоги Sunnah.com.'}
+);
+
+const courseProgress=store.get('courseProgress',{});
+const sciences=Object.entries(courseData).map(([name,items])=>[name,items.length+' уроков']);
+function renderCourses(filter=''){
+ const q=filter.trim().toLocaleLowerCase('ru');
+ $('#scienceList').innerHTML=sciences.filter(x=>x[0].toLocaleLowerCase('ru').includes(q)).map(x=>{const total=courseData[x[0]].length,done=(courseProgress[x[0]]||[]).length;return `<button class="module" type="button" data-course="${escapeHtml(x[0])}"><b>${escapeHtml(x[0])}</b><span>${done}/${total} уроков пройдено · открыть</span></button>`}).join('')||'<p class="muted">Ничего не найдено.</p>';
+}
+renderCourses();
+$('#courseSearch').addEventListener('input',e=>renderCourses(e.target.value));
+$('#scienceList').addEventListener('click',e=>{
+ const b=e.target.closest('[data-course]');if(!b)return;
+ const name=b.dataset.course, items=courseData[name]||[];
+ detailTitle.textContent=name;
+ detailBody.innerHTML='<p class="muted">Выбери урок. Прогресс сохраняется на этом устройстве.</p>'+items.map((it,i)=>`<button class="lesson-link" type="button" data-lesson-course="${i}"><b>${(courseProgress[name]||[]).includes(i)?'✓ ':''}${escapeHtml(it.title)}</b><small>${(courseProgress[name]||[]).includes(i)?'Пройдено':'Открыть объяснение и источник'}</small></button>`).join('');
+ detailBody.dataset.course=name;detailPanel.classList.add('open');
+});
+const lessons=['Основы чтения Корана','Введение в таджвид','Основы таухида и имана','Основы тахарата','Основы намаза','Введение в хадисоведение','Основы арабского языка','Сира Пророка ﷺ'];
+let checked=store.get('lessons',[]);
+function renderLessons(){let el=$('#lessonList');el.innerHTML=lessons.map((x,i)=>`<label class="item" style="display:flex;gap:10px;align-items:center;color:var(--ink)"><input type="checkbox" data-lesson="${i}" style="width:18px;height:18px;flex:none" ${checked.includes(i)?'checked':''}><span>${x}</span></label>`).join('');el.querySelectorAll('input').forEach(c=>c.onchange=()=>{let i=+c.dataset.lesson;checked=c.checked?[...checked,i]:checked.filter(n=>n!==i);store.set('lessons',checked);updateProgress()});updateProgress()}
+function updateProgress(){let n=checked.length,p=Math.round(n/lessons.length*100);$('#doneCount').textContent=n;$('#progressBar').style.width=p+'%';$('#planPercent').textContent=p+'%';$('#planBar').style.width=p+'%'}
+renderLessons();
+$('#resetProgress').onclick=()=>{if(confirm('Сбросить все отметки обучения?')){checked=[];store.set('lessons',checked);renderLessons()}};
+const prayerIds=['fajr','dhuhr','asr','maghrib','isha'];
+let times=store.get('times',{});
+prayerIds.forEach(id=>$('#'+id).value=times[id]||'');
+function showTimes(){let n=prayerIds.filter(id=>times[id]).length;$('#timeStatus').textContent=n===5?'Расписание сохранено на этом устройстве.':'Заполнено '+n+' из 5 времён.'}
+showTimes();
+$('#saveTimes').onclick=()=>{prayerIds.forEach(id=>times[id]=$('#'+id).value);store.set('times',times);showTimes()};
+$('#addNote').onclick=()=>{let t=$('#noteInput').value.trim();if(!t)return;let arr=store.get('notes',[]);arr.unshift({text:t,date:new Date().toLocaleString('ru-RU')});store.set('notes',arr);$('#noteInput').value='';renderNotes()};
+function renderNotes(){let arr=store.get('notes',[]);$('#notesList').innerHTML=arr.length?arr.map((n,i)=>`<div class="item"><div class="small muted">${escapeHtml(n.date)}</div><div style="white-space:pre-wrap;margin:5px 0">${escapeHtml(n.text)}</div><button class="btn ghost small" data-del="${i}">Удалить</button></div>`).join(''):'<p class="muted small">Пока нет заметок.</p>';$$('[data-del]').forEach(b=>b.onclick=()=>{let a=store.get('notes',[]);a.splice(+b.dataset.del,1);store.set('notes',a);renderNotes()})}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+renderNotes();
+function bearing(lat1,lon1,lat2,lon2){let r=Math.PI/180,p1=lat1*r,p2=lat2*r,dl=(lon2-lon1)*r,y=Math.sin(dl)*Math.cos(p2),x=Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(dl);return(Math.atan2(y,x)*180/Math.PI+360)%360}
+let qBearing=null;
+$('#locateBtn').onclick=()=>{if(!navigator.geolocation){$('#qiblaText').textContent='Геолокация не поддерживается этим браузером.';return}$('#qiblaText').textContent='Определяем местоположение…';navigator.geolocation.getCurrentPosition(pos=>{let {latitude,longitude}=pos.coords;qBearing=bearing(latitude,longitude,21.4225,39.8262);$('#qiblaDegree').textContent=Math.round(qBearing)+'°';$('#qiblaText').textContent='Азимут от истинного севера до Каабы. Для точности учитывай погрешность датчика компаса.'},err=>{$('#qiblaText').textContent='Не удалось получить геолокацию: '+err.message},{enableHighAccuracy:true,timeout:12000})};
+function orient(e){if(qBearing===null)return;let h=typeof e.webkitCompassHeading==='number'?e.webkitCompassHeading:(typeof e.alpha==='number'?360-e.alpha:null);if(h===null)return;let rel=(qBearing-h+360)%360;$('#compassRose').style.transform=`rotate(${rel}deg)`;$('#qiblaText').textContent='Поверни верх телефона в сторону стрелки. Показание приблизительное.'}
+$('#compassBtn').onclick=async()=>{try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){let p=await DeviceOrientationEvent.requestPermission();if(p!=='granted')throw Error('Разрешение на датчик не выдано')}window.addEventListener('deviceorientation',orient,true);$('#qiblaText').textContent='Датчик включён. Если компас не реагирует, браузер или устройство может не поддерживать его.'}catch(e){$('#qiblaText').textContent='Не удалось включить компас: '+e.message+'. Проверь HTTPS и разрешения устройства.'}};
+
+// Интерактивность учебных карточек: показываем честное описание раздела и его статус.
+const detailPanel=$('#detailPanel'), detailTitle=$('#detailTitle'), detailBody=$('#detailBody');
+function openDetail(title, body){
+ detailTitle.textContent=title;
+ detailBody.innerHTML=body;
+ detailPanel.classList.add('open');
+}
+function closeDetail(){detailPanel.classList.remove('open')}
+$('#detailClose').addEventListener('click',closeDetail);
+detailPanel.addEventListener('click',e=>{if(e.target===detailPanel)closeDetail()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetail()});
+detailBody.addEventListener('click',e=>{
+ const b=e.target.closest('[data-lesson-course]');if(!b)return;
+ const name=detailBody.dataset.course, item=courseData[name]?.[Number(b.dataset.lessonCourse)];if(!item)return;
+ detailTitle.textContent=item.title;
+ const done=(courseProgress[name]||[]).includes(Number(b.dataset.lessonCourse));detailBody.innerHTML=`<p>${escapeHtml(item.text)}</p><div class="notice"><b>Учебный источник:</b><br>${escapeHtml(item.source)}</div><p class="small muted">Это учебное введение, а не исчерпывающее исследование и не фетва. Сверяй текст с указанным трудом и преподавателем.</p><div class="actions"><button class="btn" type="button" id="markCourseLesson">${done?'✓ Урок пройден':'Отметить урок пройденным'}</button><button class="btn secondary" type="button" id="backToCourse">← К урокам раздела</button></div>`;detailBody.dataset.lessonIndex=b.dataset.lessonCourse;
+});
+detailBody.addEventListener('click',e=>{if(e.target.id==='markCourseLesson'){const name=detailBody.dataset.course,idx=Number(detailBody.dataset.lessonIndex);const arr=courseProgress[name]||[];if(!arr.includes(idx))arr.push(idx);courseProgress[name]=arr;store.set('courseProgress',courseProgress);e.target.textContent='✓ Урок пройден';renderCourses();return}if(e.target.id==='backToCourse'){const name=detailBody.dataset.course;detailTitle.textContent=name;detailBody.innerHTML='<p class="muted">Выбери урок. Прогресс сохраняется на этом устройстве.</p>'+(courseData[name]||[]).map((it,i)=>`<button class="lesson-link" type="button" data-lesson-course="${i}"><b>${(courseProgress[name]||[]).includes(i)?'✓ ':''}${escapeHtml(it.title)}</b><small>${(courseProgress[name]||[]).includes(i)?'Пройдено':'Открыть объяснение и источник'}</small></button>`).join('')}});
+
+
+$$('#quran .module').forEach(b=>b.addEventListener('click',()=>{
+ const title=b.querySelector('b')?.textContent||'';
+ const map={'Таджвид':'Коранические науки — таджвид','Кирааты':'Кирааты','Тафсир':'Тафсир','Хифз':'Хифз — заучивание'};
+ const name=map[title], items=courseData[name]||[];
+ if(!items.length){openDetail(title,'<p>Раздел пока не содержит учебных материалов.</p>');return}
+ detailTitle.textContent=name;
+ detailBody.dataset.course=name;
+ detailBody.innerHTML='<p class="muted">Выбери урок:</p>'+items.map((it,i)=>`<button class="lesson-link" type="button" data-lesson-course="${i}"><b>${escapeHtml(it.title)}</b><small>Вводный урок · источник указан внутри</small></button>`).join('');
+ detailPanel.classList.add('open');
+}));
+
+// Неактивные инструменты Корана оставлены обычным текстом, чтобы не создавать ложного впечатления, что они уже работают.
+
+
+
+// Arabic vocabulary and Islamic terminology review cards.
+const reviewCards = [
+ {cat:'arabic',front:'كِتَابٌ',trans:'kitābun',back:'книга',hint:'Существительное; танвин дамма'},
+ {cat:'arabic',front:'عِلْمٌ',trans:'ʿilmun',back:'знание',hint:'Слово часто встречается в исламских текстах'},
+ {cat:'arabic',front:'رَحْمَةٌ',trans:'raḥmatun',back:'милость',hint:'Женский род; окончание ة'},
+ {cat:'arabic',front:'صَلَاةٌ',trans:'ṣalātun',back:'молитва, намаз',hint:'Женский род'},
+ {cat:'arabic',front:'قَلْبٌ',trans:'qalbun',back:'сердце',hint:'Множественное число: قُلُوب'},
+ {cat:'arabic',front:'صَبْرٌ',trans:'ṣabrun',back:'терпение',hint:'Масдар'},
+ {cat:'arabic',front:'شُكْرٌ',trans:'shukrun',back:'благодарность',hint:'Масдар'},
+ {cat:'arabic',front:'مَسْجِدٌ',trans:'masjidun',back:'мечеть',hint:'Место поклонения'},
+ {cat:'arabic',front:'مُعَلِّمٌ',trans:'muʿallimun',back:'учитель',hint:'Мужской род; женская форма مُعَلِّمَة'},
+ {cat:'arabic',front:'طَالِبٌ',trans:'ṭālibun',back:'ученик, студент',hint:'Женская форма طَالِبَة'},
+ {cat:'terms',front:'إِسْنَادٌ',trans:'isnād',back:'цепочка передатчиков хадиса',hint:'Исследуется вместе с матном'},
+ {cat:'terms',front:'مَتْنٌ',trans:'matn',back:'текст хадиса или сообщения',hint:'Не путать с иснадом'},
+ {cat:'terms',front:'تَفْسِيرٌ',trans:'tafsīr',back:'разъяснение смыслов Корана',hint:'Учитывает язык, контекст и переданные объяснения'},
+ {cat:'terms',front:'تَجْوِيدٌ',trans:'tajwīd',back:'правила правильного чтения Корана',hint:'Практикуется устно с преподавателем'},
+ {cat:'terms',front:'تَوْحِيدٌ',trans:'tawḥīd',back:'единобожие',hint:'Центральная тема исламского вероучения'},
+ {cat:'terms',front:'إِخْلَاصٌ',trans:'ikhlāṣ',back:'искренность',hint:'Связана с намерением ради Аллаха'},
+ {cat:'terms',front:'هِجْرَةٌ',trans:'hijrah',back:'переселение',hint:'Хиджра в Медину — важное событие сиры'},
+ {cat:'terms',front:'فِقْهٌ',trans:'fiqh',back:'понимание практических шариатских норм',hint:'Изучается с доказательствами и методологией'}
+];
+let reviewIndex = -1, reviewRevealed = false;
+function reviewFilter(){const c=$('#reviewCategory')?.value||'all';return reviewCards.map((x,i)=>({...x,index:i})).filter(x=>c==='all'||x.cat===c)}
+function reviewState(){return store.get('reviewKnown',[])}
+function updateReviewProgress(){const n=reviewState().length;$('#reviewProgress').textContent=n+' / '+reviewCards.length}
+function showReviewCard(){
+ const list=reviewFilter();if(!list.length)return;
+ if(reviewIndex<0||!list.some(x=>x.index===reviewIndex))reviewIndex=list[0].index;
+ const c=reviewCards[reviewIndex];reviewRevealed=false;
+ $('#flashcard').innerHTML=`<div class="hint">${c.cat==='arabic'?'АРАБСКОЕ СЛОВО':'ИСЛАМСКИЙ ТЕРМИН'}</div><div class="front" lang="ar">${c.front}</div><div class="hint">${escapeHtml(c.trans)}</div><div class="hint">${reviewState().includes(reviewIndex)?'✓ Отмечено как знакомое':'Карточка ещё не отмечена'}</div>`;
+ $('#reviewStatus').textContent='Вспомни значение, затем открой ответ.';
+}
+function nextReviewCard(){const list=reviewFilter();if(!list.length)return;let pos=list.findIndex(x=>x.index===reviewIndex);reviewIndex=list[(pos+1+list.length)%list.length].index;showReviewCard()}
+$('#reviewCategory').addEventListener('change',()=>{reviewIndex=-1;showReviewCard()});
+$('#revealCard').onclick=()=>{if(reviewIndex<0)showReviewCard();const c=reviewCards[reviewIndex];if(!c)return;reviewRevealed=true;$('#flashcard').innerHTML=`<div class="hint">${c.cat==='arabic'?'АРАБСКОЕ СЛОВО':'ИСЛАМСКИЙ ТЕРМИН'}</div><div class="front" lang="ar">${c.front}</div><div class="back">${escapeHtml(c.back)}</div><div class="hint">${escapeHtml(c.trans)} · ${escapeHtml(c.hint)}</div>`;$('#reviewStatus').textContent='Если вспомнил правильно, отметь «Знаю». Если нет — выбери «Повторить позже».'};
+$('#knowCard').onclick=()=>{if(reviewIndex<0)return;let a=reviewState();if(!a.includes(reviewIndex))a.push(reviewIndex);store.set('reviewKnown',a);updateReviewProgress();nextReviewCard();$('#reviewStatus').textContent='Отметка сохранена.'};
+$('#againCard').onclick=()=>{if(reviewIndex<0)return;let a=store.get('reviewLater',[]);a.push({index:reviewIndex,date:new Date().toISOString()});store.set('reviewLater',a);$('#reviewStatus').textContent='Карточка добавлена в список повторения. Вернись к ней позже.';nextReviewCard()};
+$('#nextCard').onclick=nextReviewCard;
+updateReviewProgress();showReviewCard();
+
+const miniQuestions = [
+ {q:'Что означает слово عِلْمٌ?',opts:['Знание','Мечеть','Терпение'],a:0,why:'عِلْمٌ (ʿilm) означает «знание».'},
+ {q:'Что такое иснад?',opts:['Текст хадиса','Цепочка передатчиков','Раздел фикха'],a:1,why:'Иснад — цепочка передатчиков; матн — текст сообщения.'},
+ {q:'Какие три части речи выделяет арабская грамматика?',opts:['Имя, глагол, частица','Мужской, женский, средний род','Прошедшее, настоящее, будущее'],a:0,why:'Классическое деление: исм, филь и харф.'},
+ {q:'Что изучает таджвид?',opts:['Историю халифата','Правила чтения Корана','Арабскую поэзию'],a:1,why:'Таджвид связан с правильным произношением букв и правилами чтения.'},
+ {q:'Как называется текст хадиса?',opts:['Матн','Иснад','Кыяс'],a:0,why:'Матн — текст; иснад — цепочка передачи.'}
+];
+let quizQuestion=null;
+function startMiniQuiz(){quizQuestion=miniQuestions[Math.floor(Math.random()*miniQuestions.length)];$('#miniQuiz').innerHTML=`<b>${escapeHtml(quizQuestion.q)}</b>`+quizQuestion.opts.map((o,i)=>`<button class="quiz-option" type="button" data-quiz-choice="${i}">${escapeHtml(o)}</button>`).join('')+'<div id="miniQuizResult" class="quiz-result" hidden></div><button class="btn secondary" id="nextQuiz" type="button">Следующий вопрос</button>';$('#nextQuiz').onclick=startMiniQuiz;$('#miniQuiz').querySelectorAll('[data-quiz-choice]').forEach(b=>b.onclick=()=>{const ok=Number(b.dataset.quizChoice)===quizQuestion.a;const box=$('#miniQuizResult');box.hidden=false;box.textContent=(ok?'Верно. ':'Не совсем. ')+quizQuestion.why;$('#miniQuiz').querySelectorAll('[data-quiz-choice]').forEach(x=>x.disabled=true)})}
+$('#startQuiz').onclick=startMiniQuiz;
+
+
+// Quran reader: Arabic Uthmani + Russian meaning translation (Kuliev).
+const QAPI='https://api.alquran.cloud/v1';
+let surahMeta=[], currentAyahs=[];
+const qStatus=$('#quranStatus'), qResults=$('#quranResults');
+async function qFetch(url){const r=await fetch(url);if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(j.code!==200)throw new Error(j.status||'API error');return j.data}
+async function initQuran(){try{surahMeta=await qFetch(QAPI+'/surah');$('#surahSelect').innerHTML=surahMeta.map(x=>`<option value="${x.number}">${x.number}. ${escapeHtml(x.name)} — ${escapeHtml(x.englishName)} (${x.numberOfAyahs})</option>`).join('');qStatus.textContent='Список 114 сур загружен. Выбери суру.'}catch(e){qStatus.textContent='Не удалось загрузить список сур. Проверь интернет и попробуй обновить страницу.'}}
+function renderAyahs(ar,ru){currentAyahs=ar.ayahs.map((a,i)=>({number:a.number,numberInSurah:a.numberInSurah,arabic:a.text,translation:ru.ayahs[i]?.text||''}));const fav=store.get('bookmarks',[]);const memorized=store.get('memorized',[]);qResults.innerHTML=`<h3>${escapeHtml(ar.name)} · ${escapeHtml(ar.englishName)}</h3><p class="small muted">${ar.numberOfAyahs} аятов · ${ar.revelationType==='Meccan'?'Мекканская':'Мединская'} · перевод смыслов: Эльмир Кулиев</p>`+currentAyahs.map(a=>{const ref=ar.number+':'+a.numberInSurah;return `<article class="quran-ayah" id="ayah-${a.number}"><div class="small muted">${ref}</div><div class="quran-ar" lang="ar">${escapeHtml(a.arabic)} ۝</div><div class="quran-translation">${escapeHtml(a.translation)}</div><div class="ayah-actions"><button type="button" data-bookmark="${ref}">${fav.includes(ref)?'★ В закладках':'☆ В закладки'}</button><button type="button" data-memorize="${ref}">${memorized.includes(ref)?'✓ Выучен':'Отметить выученным'}</button><button type="button" data-audio="${a.number}">▶ Слушать аят</button></div></article>`}).join('');qStatus.textContent='Сура загружена. Закладки и отметки хифза сохраняются локально.'}
+$('#loadSurah').onclick=async()=>{const n=$('#surahSelect').value;if(!n)return;qStatus.textContent='Загружаем суру…';qResults.innerHTML='';try{const [ar,ru]=await Promise.all([qFetch(`${QAPI}/surah/${n}/quran-uthmani`),qFetch(`${QAPI}/surah/${n}/ru.kuliev`)]);renderAyahs(ar,ru)}catch(e){qStatus.textContent='Ошибка загрузки суры. Проверь интернет и попробуй ещё раз.'}};
+$('#searchQuran').onclick=async()=>{const term=$('#quranSearch').value.trim();if(!term){qStatus.textContent='Введи слово для поиска.';return}qStatus.textContent='Ищем по русскому переводу…';try{const data=await qFetch(`${QAPI}/search/${encodeURIComponent(term)}/all/ru.kuliev`);qResults.innerHTML=`<h3>Результаты поиска: ${escapeHtml(term)}</h3>`+(data.matches||[]).slice(0,60).map(a=>`<article class="quran-ayah"><div class="small muted">${a.surah.number}:${a.numberInSurah} · ${escapeHtml(a.surah.englishName)}</div><div>${escapeHtml(a.text)}</div><button class="btn secondary small" type="button" data-open-ref="${a.surah.number}">Открыть суру</button></article>`).join('')||'<p class="muted">Совпадений не найдено.</p>';qStatus.textContent=`Найдено совпадений: ${data.count}. Показано до 60.`}catch(e){qStatus.textContent='Поиск не удался. Попробуй другое слово или проверь соединение.'}};
+$('#showBookmarks').onclick=()=>{const refs=store.get('bookmarks',[]);qResults.innerHTML='<h3>Закладки</h3>'+(refs.length?refs.map(ref=>`<div class="item"><b>${ref}</b> <button class="btn secondary small" data-open-bookmark="${ref}">Открыть</button></div>`).join(''):'<p class="muted">Закладок пока нет.</p>')};
+$('#showMemorized').onclick=()=>{const refs=store.get('memorized',[]);qResults.innerHTML='<h3>Выученные аяты</h3>'+(refs.length?refs.map(ref=>`<div class="item"><b>${ref}</b> <button class="btn secondary small" data-open-bookmark="${ref}">Открыть</button></div>`).join(''):'<p class="muted">Пока нет отмеченных аятов.</p>')};
+qResults.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.bookmark){let a=store.get('bookmarks',[]),r=b.dataset.bookmark;a=a.includes(r)?a.filter(x=>x!==r):[...a,r];store.set('bookmarks',a);b.textContent=a.includes(r)?'★ В закладках':'☆ В закладки'}if(b.dataset.memorize){let a=store.get('memorized',[]),r=b.dataset.memorize;a=a.includes(r)?a.filter(x=>x!==r):[...a,r];store.set('memorized',a);b.textContent=a.includes(r)?'✓ Выучен':'Отметить выученным'}if(b.dataset.audio){try{const d=await qFetch(`${QAPI}/ayah/${b.dataset.audio}/ar.alafasy`);let old=b.parentElement.querySelector('audio');if(old)old.remove();let audio=document.createElement('audio');audio.controls=true;audio.src=d.audio;b.parentElement.appendChild(audio);audio.play().catch(()=>{})}catch(e){qStatus.textContent='Аудио сейчас недоступно.'}}if(b.dataset.openRef){$('#surahSelect').value=b.dataset.openRef;$('#loadSurah').click()}if(b.dataset.openBookmark){const [sn,an]=b.dataset.openBookmark.split(':');$('#surahSelect').value=sn;$('#loadSurah').click();setTimeout(()=>{const target=[...qResults.querySelectorAll('.quran-ayah')].find(el=>el.firstElementChild?.textContent.trim()===sn+':'+an);target?.scrollIntoView({behavior:'smooth',block:'center'})},1200)}});
+initQuran();
+
+// Automatic prayer-time calculation. User chooses calculation method and Asr school.
+$('#autoPrayer').onclick=()=>{if(!navigator.geolocation){$('#prayerAutoStatus').textContent='Геолокация не поддерживается этим браузером.';return}$('#prayerAutoStatus').textContent='Запрашиваем местоположение…';navigator.geolocation.getCurrentPosition(async pos=>{try{const {latitude,longitude}=pos.coords;const d=new Date(),date=[String(d.getDate()).padStart(2,'0'),String(d.getMonth()+1).padStart(2,'0'),d.getFullYear()].join('-');const method=$('#calcMethod').value,school=$('#asrSchool').value;const url=`https://api.aladhan.com/v1/timings/${date}?latitude=${latitude}&longitude=${longitude}&method=${method}&school=${school}`;const r=await fetch(url);if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();if(j.code!==200)throw Error('API error');const t=j.data.timings;const vals={fajr:t.Fajr,dhuhr:t.Dhuhr,asr:t.Asr,maghrib:t.Maghrib,isha:t.Isha};prayerIds.forEach(id=>{$('#'+id).value=String(vals[id]||'').slice(0,5);times[id]=$('#'+id).value});store.set('times',times);showTimes();const place=j.data.meta?.timezone||'местное время';$('#prayerAutoStatus').textContent='Расписание рассчитано на сегодня ('+place+'). Проверь его по местной мечети.'}catch(e){$('#prayerAutoStatus').textContent='Не удалось получить расписание. Проверь интернет и повтори попытку.'}},err=>{$('#prayerAutoStatus').textContent='Геолокация не предоставлена или недоступна. Разреши доступ в настройках браузера.'},{enableHighAccuracy:true,timeout:15000,maximumAge:600000})};
+$('#calcMethod').addEventListener('change',()=>$('#prayerAutoStatus').textContent='Метод изменён. Нажми расчёт ещё раз, чтобы обновить времена.');
+$('#asrSchool').addEventListener('change',()=>$('#prayerAutoStatus').textContent='Метод Асра изменён. Нажми расчёт ещё раз, чтобы обновить времена.');
+
+// Welcome screen: local profile only; this is not account authentication.
+const entryName = document.querySelector('#entryName');
+const entryScreen = document.querySelector('#entryScreen');
+const savedEntryName = store.get('profileName','');
+if (entryName) entryName.value = savedEntryName;
+function closeEntry(){
+  const n = (entryName?.value || '').trim().slice(0,30);
+  store.set('profileName', n);
+  const greeting = document.querySelector('#userGreeting');
+  if (greeting) greeting.textContent = n ? ', ' + n : '';
+  entryScreen?.classList.add('hidden');
+}
+document.querySelector('#enterApp')?.addEventListener('click', closeEntry);
+entryName?.addEventListener('keydown', e => { if(e.key === 'Enter') closeEntry(); });
+
+// Hadith reader: Arabic text and metadata from a cited external repository.
+const HADITH_API = 'https://sahih-al-bukhari.com/api/v1';
+const hadithStatus = document.querySelector('#hadithStatus');
+const hadithResults = document.querySelector('#hadithResults');
+const hadithBook = document.querySelector('#hadithBook');
+const hadithNumber = document.querySelector('#hadithNumber');
+const hadithSearch = document.querySelector('#hadithSearch');
+const escHadith = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function bookName(book){return book==='muslim'?'Сахих Муслим':'Сахих аль-Бухари'}
+function showHadithRecord(h){
+  const ref = h.reference || `${bookName(h.book || hadithBook.value)} ${h.number || ''}`;
+  const chapter = h.chapter?.title || h.chapter?.name || '';
+  const arabic = h.arabic || h.text || '';
+  const canonical = h.canonical || '';
+  const grade = h.grade?.label || h.grade || '';
+  const grader = h.grade?.grader || '';
+  const source = h.source?.name || 'Hadith API';
+  hadithResults.innerHTML = `<article class="hadith-result">
+    <div class="pill">${escHadith(ref)}</div>
+    ${chapter ? `<p><b>Глава:</b> ${escHadith(chapter)}</p>` : ''}
+    <div class="hadith-ar">${escHadith(arabic)}</div>
+    <p class="small muted">Русский перевод в этом API не предоставляется. Не заменяй его машинным переводом при изучении религиозного текста.</p>
+    ${grade ? `<p class="small"><b>Статус:</b> ${escHadith(grade)} ${grader ? '· '+escHadith(grader) : ''}</p>` : ''}
+    <p class="small muted">Данные: ${escHadith(source)}. Номер и главу сверяй с указанным изданием.</p>
+    ${canonical ? `<p><a href="${escHadith(canonical)}" target="_blank" rel="noopener">Открыть страницу хадиса и источник</a></p>` : ''}
+  </article>`;
+}
+async function hadithRequest(path){
+  const response = await fetch(`${HADITH_API}${path}`, {headers:{'Accept':'application/json'}});
+  const data = await response.json();
+  if(!response.ok) throw new Error(data.message || data.error || `HTTP ${response.status}`);
+  return data;
+}
+async function loadHadithByNumber(number){
+  const book = hadithBook.value;
+  if(!number || Number(number)<1) { hadithStatus.textContent='Введи корректный номер хадиса.'; return; }
+  hadithStatus.textContent='Загружаем хадис…';
+  hadithResults.innerHTML='';
+  try{
+    const data = await hadithRequest(`/hadith/${book}/${encodeURIComponent(number)}`);
+    const h = data.hadith || data.data || data;
+    if(!h.arabic && !h.text) throw new Error('В ответе источника нет текста хадиса.');
+    showHadithRecord(h);
+    hadithStatus.textContent='Хадис загружен. Проверь ссылку на источник и систему нумерации.';
+  }catch(err){
+    hadithStatus.textContent='Не удалось загрузить хадис: '+err.message+'. Проверь интернет или открой внешний каталог.';
+    hadithResults.innerHTML=`<p><a href="https://sunnah.com/${book}/${encodeURIComponent(number)}" target="_blank" rel="noopener">Открыть этот номер на Sunnah.com</a></p>`;
+  }
+}
+document.querySelector('#loadHadith')?.addEventListener('click',()=>loadHadithByNumber(hadithNumber.value));
+document.querySelectorAll('[data-hadith-book]').forEach(b=>b.addEventListener('click',()=>{
+  hadithBook.value=b.dataset.hadithBook;
+  document.querySelector('#hadithBookTitle').textContent=bookName(b.dataset.hadithBook);
+  hadithNumber.focus();
+  hadithStatus.textContent='Сборник выбран. Введи номер хадиса или выполни поиск.';
+}));
+document.querySelectorAll('[data-external]').forEach(b=>b.addEventListener('click',()=>window.open(b.dataset.external,'_blank','noopener')));
+document.querySelector('#searchHadith')?.addEventListener('click',async()=>{
+  const q=hadithSearch.value.trim();
+  if(!q){hadithStatus.textContent='Введи арабское слово или тему для поиска.';return;}
+  hadithStatus.textContent='Ищем в выбранном сборнике…';
+  hadithResults.innerHTML='';
+  try{
+    const data=await hadithRequest(`/search?q=${encodeURIComponent(q)}&book=${hadithBook.value}&limit=20`);
+    const rows=Array.isArray(data)?data:(data.results||data.hadiths||data.data||[]);
+    if(!rows.length){hadithStatus.textContent='Совпадений не найдено. Попробуй арабскую формулировку или номер хадиса.';return;}
+    hadithResults.innerHTML=rows.map((h,i)=>{
+      const ref=h.reference||`${bookName(h.book||hadithBook.value)} ${h.number||''}`;
+      const title=h.chapter?.title||h.chapterTitle||h.title||'';
+      const snippet=h.arabic||h.text||h.match||h.snippet||'';
+      const num=h.number||h.hadithNumber||h.id;
+      return `<div class="hadith-result"><div class="pill">${escHadith(ref)}</div><p>${escHadith(title)}</p><div class="hadith-ar">${escHadith(snippet)}</div>${num?`<button class="btn secondary" data-open-hadith="${escHadith(num)}">Открыть хадис</button>`:''}</div>`;
+    }).join('');
+    hadithStatus.textContent=`Найдено результатов: ${rows.length}.`;
+  }catch(err){hadithStatus.textContent='Поиск временно недоступен: '+err.message+'. Можно воспользоваться каталогом Sunnah.com.';}
+});
+hadithResults?.addEventListener('click',e=>{
+  const b=e.target.closest('[data-open-hadith]');
+  if(b) loadHadithByNumber(b.dataset.openHadith);
+});
+document.querySelector('#randomHadith')?.addEventListener('click',async()=>{
+  hadithStatus.textContent='Выбираем случайный хадис…';
+  try{
+    const data=await hadithRequest(`/random?book=${hadithBook.value}`);
+    const h=data.hadith||data.data||data;
+    if(!h.arabic&&!h.text) throw new Error('Нет текста в ответе');
+    showHadithRecord(h); hadithStatus.textContent='Случайный хадис из выбранного сборника.';
+  }catch(err){hadithStatus.textContent='Случайная выдача недоступна: '+err.message;}
+});
+
+</script>
+</body>
+</html>
